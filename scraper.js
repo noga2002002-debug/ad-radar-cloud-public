@@ -1,6 +1,73 @@
 const { chromium } = require('playwright');
 const { config, selectTerms, sendBatch, assertAccessible, verifyBackend } = require('./collector-utils');
 const { extractMeta } = require('./library-page');
+// Keywords_EG snapshot. Four distinct product categories per scheduled batch.
+const EGYPT_TERMS = [
+  "قطاعة خضار يدوية",
+  "منفاخ كاوتش ديجيتال",
+  "منظم تحت الحوض",
+  "كتاب تفاعلي ناطق",
+  "مايك لاسلكي للموبايل",
+  "فرشاة تنظيف الفواصل",
+  "مفك شحن صغير",
+  "ميزان شنط السفر",
+  "بخاخ زيت",
+  "شماسة عربية قابلة للطي",
+  "رف حمام بدون حفر",
+  "سبورة رسم إلكترونية",
+  "شاحن متعدد المخارج",
+  "مساحة زجاج مغناطيس",
+  "طقم استخراج المسامير",
+  "مخدة رقبة للسفر",
+  "مصفاة حوض المطبخ",
+  "حامل موبايل للمراية",
+  "أكياس تخزين بالشفط",
+  "لعبة صيد السمك",
+  "طابعة حرارية صغيرة",
+  "ماكينة إزالة الوبر",
+  "كشاف رأس ليد",
+  "شنطة ظهر ضد السرقة",
+  "ماكينة غلق الأكياس",
+  "وصلة بلوتوث للسيارة",
+  "مقسم أدراج",
+  "مكعبات مغناطيسية",
+  "بروجكتور محمول",
+  "ممسحة بخاخ",
+  "قلم لحام محمول",
+  "منظم كابلات السفر",
+  "فرامة ثوم",
+  "منظم شنطة العربية",
+  "علاقة هدوم متعددة",
+  "شنطة سرير بيبي",
+  "وصلة موبايل للتلفزيون",
+  "فرشاة تنظيف الكيبورد",
+  "متر ليزر",
+  "زجاجة مياه قابلة للطي",
+  "حامل أغطية الحلل",
+  "كاميرا داش كام",
+  "منشر قابل للسحب",
+  "قفل أمان الأدراج",
+  "مقوي إشارة واي فاي",
+  "رول إزالة شعر الحيوانات",
+  "جهاز كشف الأسلاك",
+  "حافظة جواز سفر",
+  "مكبس برجر",
+  "جهاز تشغيل بطارية السيارة",
+  "حاجز تراب تحت الباب",
+  "جهاز مراقبة الطفل",
+  "ستاند لابتوب متحرك",
+  "مكنسة صغيرة للشحن",
+  "مفتاح ربط متعدد المقاسات",
+  "شنطة أحذية للسفر",
+  "سلة اير فراير سيليكون",
+  "سدادة فراغ الكرسي",
+  "غطاء تكييف",
+  "بازل خشب تعليمي",
+  "كاميرا مراقبة بلمبة",
+  "جهاز تنظيف الكنب",
+  "مسدس رش دهان",
+  "قفل شنط برقم سري"
+];
 const { SEARCH_TERMS, customTerms } = require('./search-terms');
 const { navigatePublic, runSearches } = require('./search-runtime');
 
@@ -49,7 +116,7 @@ async function main(env = process.env) {
   if (!/^[A-Z]{2}$/.test(country) || !Number.isFinite(days) || days < 1) throw new Error('Invalid COUNTRY_CODE or MIN_LIVE_DAYS.');
   const custom = customTerms(env.SEARCH_KEYWORDS);
   if (custom.length > 12) throw new Error('Use at most 12 custom keywords per run.');
-  const terms = custom.length ? custom : selectTerms(SEARCH_TERMS, Math.min(12, Number(env.TERMS_PER_RUN) || 4), env.GITHUB_RUN_NUMBER);
+  const terms = custom.length ? custom : selectTerms(EGYPT_TERMS, Math.min(12, Number(env.TERMS_PER_RUN) || 4), env.GITHUB_RUN_NUMBER);
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ locale: 'ar-EG', viewport: { width: 1440, height: 1000 } });
