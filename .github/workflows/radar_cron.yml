@@ -2,7 +2,7 @@ name: Meta Ad Radar
 
 on:
   schedule:
-    - cron: '6,36 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       keywords:
@@ -33,7 +33,7 @@ jobs:
         env:
           WEB_APP_URL: ${{ secrets.WEB_APP_URL }}
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
-          MIN_LIVE_DAYS: '30'
+          MIN_LIVE_DAYS: '14'
           COUNTRY_CODE: EG
           TERMS_PER_RUN: '4'
           SEARCH_KEYWORDS: ${{ inputs.keywords }}
