@@ -1,6 +1,8 @@
 name: Meta Ad Radar
 
 on:
+  schedule:
+    - cron: '6,36 * * * *'
   workflow_dispatch:
     inputs:
       keywords:
