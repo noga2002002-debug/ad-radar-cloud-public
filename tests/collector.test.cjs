@@ -73,9 +73,10 @@ test('a full rotation covers every category and term; reruns choose the same ter
   const chosen = Array.from({ length: Math.ceil(SEARCH_TERMS.length / 4) }, (_, i) => selectTerms(SEARCH_TERMS, 4, i + 1)).flat();
   assert.equal(new Set(chosen).size, SEARCH_TERMS.length);
   assert.deepEqual(selectTerms(SEARCH_TERMS, 4, 5), selectTerms(SEARCH_TERMS, 4, 5));
-  assert(SEARCH_TERMS.length >= 250);
+  assert.equal(SEARCH_TERMS.length, 568);
+  assert.equal(chosen.length, new Set(chosen).size);
   assert.equal(SEARCH_TERMS.length, new Set(SEARCH_TERMS).size);
-  for (const word of ['ساعة', 'ساعات', 'طبي', 'قياس', 'مساج', 'قطعة', 'تيشرت', 'بنطلون', 'عرض القطعتين', '299', '999']) assert(SEARCH_TERMS.includes(word));
+  for (const word of ['مكاوي لحام', 'شواحن أصلية', 'عرض النهارده', 'تصفية مخزون', 'شاحن بطاريات']) assert(SEARCH_TERMS.includes(word));
   assert.deepEqual(SEARCH_TERMS.slice(0, Object.keys(SEARCH_CATEGORIES).length), Object.values(SEARCH_CATEGORIES).map((words) => words[0]));
   assert.deepEqual(customTerms('ساعة،تيشرت,ساعة\nبنطلون'), ['ساعة', 'تيشرت', 'بنطلون']);
 });
